@@ -17,68 +17,69 @@ stored.
 5. Map the IP address with its MAC address and return the MAC address to client.
 P
 ## PROGRAM - ARP
-Client
-```
-socket 
+### client.py:
+```python
+import socket 
 s=socket.socket() 
 s.bind(('localhost',8000)) 
 s.listen(5) 
 c,addr=s.accept() 
 address={"165.165.80.80":"6A:08:AA:C2","165.165.79.1":"8A:BC:E3:FA"}; 
-while True:
-            ip=c.recv(1024).decode() 
-            try: 
-                c.send(address[ip].encode()) 
-            except KeyError: 
-                c.send("Not Found".encode())
+while True: 
+    ip=c.recv(1024).decode() 
+    try: 
+        c.send(address[ip].encode()) 
+    except KeyError: 
+        c.send("Not Found".encode())
 ```
-Server
-```
+
+### server.py:
+```python
 import socket 
 s=socket.socket() 
 s.connect(('localhost',8000)) 
 while True: 
-     ip=input("Enter logical Address : ") 
-     s.send(ip.encode()) 
-     print("MAC Address",s.recv(1024).decode())
+    ip=input("Enter logical Address : ") 
+    s.send(ip.encode()) 
+    print("MAC Address",s.recv(1024).decode()) 
 ```
+
 ## OUPUT - ARP
-
-
-![image](https://github.com/user-attachments/assets/2f680187-67bb-4e1a-9720-bc7e75c7a847)
-
+<img width="1861" height="1041" alt="image" src="https://github.com/user-attachments/assets/482df976-5e1a-4741-b8d6-78c19e9dc1f6" />
 
 ## PROGRAM - RARP
-Client
-```
-import socket
-s=socket.socket()
-s.bind(('localhost',9000))
-s.listen(5)
-c,addr=s.accept()
-address={"6A:08:AA:C2":"192.168.1.100","8A:BC:E3:FA":"192.168.1.99"};
-while True:
- ip=c.recv(1024).decode()
- try:
-  c.send(address[ip].encode())
- except KeyError:
-  c.send("Not Found".encode())
+### client.py:
+```python
+import socket 
+s=socket.socket() 
+s.bind(('localhost',8000)) 
+s.listen(5) 
+c,addr=s.accept() 
+address = {
+    "6A:08:AA:C2": "192.168.1.100",
+    "8A:BC:E3:FA": "192.168.1.99"
+}
+while True: 
+    ip=c.recv(1024).decode() 
+    try: 
+        c.send(address[ip].encode()) 
+    except KeyError: 
+        c.send("Not Found".encode())
 ```
 
-Server
-```
-import socket
-s=socket.socket()
-s.connect(('localhost',9000))
-while True:
- ip=input("Enter MAC Address : ")
- s.send(ip.encode())
- print("Logical Address",s.recv(1024).decode())
+### server.py:
+```python
+import socket 
+s=socket.socket() 
+s.connect(('localhost',8000)) 
+while True: 
+    ip=input("Enter MAC Address : ") 
+    s.send(ip.encode()) 
+    print("Logical Address",s.recv(1024).decode()) 
 ```
 
 ## OUPUT -RARP
-
-![image](https://github.com/user-attachments/assets/acc373df-6f8d-430b-9db5-b7a020193ed6)
+<img width="1851" height="1049" alt="image" src="https://github.com/user-attachments/assets/6aaa9e61-9bd0-40d8-b63c-efbc33ae38bb" />
 
 
 ## RESULT
